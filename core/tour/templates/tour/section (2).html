@@ -1,0 +1,46 @@
+<section class="popular-categories">
+  <div class="container-fluid">
+    <div class="row">
+      <div class="col-lg-6">
+        <div class="section-heading">
+          <h6>Our Categories</h6>
+          <h4>Check Out <em>Popular</em> Contest <em>Categories</em></h4>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div class="main-button">
+          <a href="categories.html">Discover All Categories</a>
+        </div>
+      </div>
+
+      {% for i in category %}
+        <div class="col-lg-3 col-sm-6">
+          <div class="popular-item">
+            <div class="top-content">
+              <div class="icon">
+                <img src="{% static 'assets/images/icon-0' %}{{ forloop.counter }}.png" alt="">
+              </div>
+              <div class="right">
+                <h4>{{ i.title }}</h4>
+                <span><em>{{ i.place }}</em> {{ i.description }}</span>
+              </div>
+            </div>
+            <div class="thumb">
+              {% if i.image %}
+                <img src="{{ i.image.url }}" alt="">
+              {% else %}
+                <img src="{% static 'assets/images/default.png' %}" alt="No image">
+              {% endif %}
+              <span class="category">Top Contest</span>
+              <span class="likes"><i class="fa fa-heart"></i> 256</span>
+            </div>
+            <div class="border-button">
+              <a href="contest-details.html">Browse {{ i.title }} Contests</a>
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+
+    </div>
+  </div>
+</section>
